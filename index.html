@@ -1,0 +1,251 @@
+import os, zipfile, textwrap
+
+base = "/mnt/data/site-portfolio-atm"
+os.makedirs(base, exist_ok=True)
+os.makedirs(os.path.join(base, "assets"), exist_ok=True)
+
+index_html = r'''<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rapport technique sur l'architecture logicielle et la cybersécurité des distributeurs automatiques bancaires (ATM).">
+  <title>Architecture ATM | Vanschoor Stephanie</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Accueil">
+      <span class="brand-mark">ATM</span>
+      <span>Rapport technique</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#projet">Le projet</a>
+      <a href="#themes">Thèmes</a>
+      <a href="#rapport">Le rapport</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+        <p class="eyebrow">ÉTUDE TECHNIQUE · SYSTÈMES BANCAIRES</p>
+        <h1>Architecture logicielle et cybersécurité des distributeurs automatiques bancaires</h1>
+        <p class="subtitle">Comprendre les composants, les échanges et les mécanismes de sécurité des ATM — de l'environnement embarqué aux transactions bancaires.</p>
+        <div class="author">
+          <span>Rapport réalisé par</span>
+          <strong>Vanschoor Stephanie</strong>
+          <span>21 décembre 2026</span>
+        </div>
+        <div class="actions">
+          <a class="button button-primary" href="rapport-ATM.pdf" target="_blank" rel="noopener">Lire le rapport PDF <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="rapport-ATM.pdf" download>Télécharger le PDF</a>
+        </div>
+        <p class="hint">Le bouton PDF fonctionnera dès que le fichier <code>rapport-ATM.pdf</code> sera ajouté à la racine du dépôt.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="atm-card">
+          <div class="atm-head"><span></span><span></span><span></span></div>
+          <div class="screen"><div class="screen-line"></div><div class="screen-line short"></div><div class="screen-button"></div></div>
+          <div class="keypad"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cash-slot"></div>
+        </div>
+        <div class="orbit-label label-top">SÉCURITÉ</div>
+        <div class="orbit-label label-bottom">SYSTÈMES EMBARQUÉS</div>
+      </div>
+    </section>
+
+    <section class="section" id="projet">
+      <div class="section-heading">
+        <p class="eyebrow">À PROPOS</p>
+        <h2>Un aperçu de l'écosystème ATM</h2>
+      </div>
+      <p class="intro">Ce projet étudie l'architecture matérielle et logicielle des distributeurs automatiques bancaires, leurs communications avec les infrastructures financières et les protections nécessaires à la sécurité des opérations. Il adopte une approche pédagogique et technique.</p>
+      <div class="stats">
+        <article><span class="stat-number">01</span><h3>Architecture</h3><p>Composants matériels, logiciels et systèmes d'exploitation.</p></article>
+        <article><span class="stat-number">02</span><h3>Transactions</h3><p>Middleware, protocoles bancaires et parcours de paiement.</p></article>
+        <article><span class="stat-number">03</span><h3>Cybersécurité</h3><p>Menaces, mesures de protection et exploitation sécurisée.</p></article>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="themes">
+      <div class="section-heading">
+        <p class="eyebrow">CONTENU TECHNIQUE</p>
+        <h2>Les principaux thèmes abordés</h2>
+      </div>
+      <div class="topic-grid">
+        <article class="topic"><span class="topic-icon">▦</span><h3>Systèmes d'exploitation</h3><p>Linux embarqué, Windows, Android et environnements durcis.</p></article>
+        <article class="topic"><span class="topic-icon">⇄</span><h3>Middleware & interfaces</h3><p>CEN/XFS, XFS4IoT et communication avec les périphériques.</p></article>
+        <article class="topic"><span class="topic-icon">⌁</span><h3>Protocoles bancaires</h3><p>ISO 8583, échanges transactionnels et traitement des opérations.</p></article>
+        <article class="topic"><span class="topic-icon">▣</span><h3>Paiement EMV</h3><p>Principes des transactions par carte à puce et authentification.</p></article>
+        <article class="topic"><span class="topic-icon">◇</span><h3>Cybersécurité</h3><p>Durcissement, contrôle d'accès, chiffrement et surveillance.</p></article>
+        <article class="topic"><span class="topic-icon">⌘</span><h3>Exploitation & tests</h3><p>Maintenance, validation, supervision et architecture cible.</p></article>
+      </div>
+    </section>
+
+    <section class="section report-section" id="rapport">
+      <div class="report-panel">
+        <div>
+          <p class="eyebrow">DOCUMENT COMPLET</p>
+          <h2>Consulter le rapport</h2>
+          <p>Retrouvez l'étude complète au format PDF. Vous pouvez la lire dans votre navigateur ou en conserver une copie.</p>
+          <a class="button button-primary" href="rapport-ATM.pdf" target="_blank" rel="noopener">Ouvrir le rapport <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="pdf-visual" aria-hidden="true"><div class="pdf-page"><span class="pdf-tag">PDF</span><div class="pdf-rule"></div><div class="pdf-line"></div><div class="pdf-line"></div><div class="pdf-line short"></div><div class="pdf-rule lower"></div><div class="pdf-line"></div><div class="pdf-line short"></div></div></div>
+      </div>
+      <p class="disclaimer">Document à vocation pédagogique et technique. Il ne constitue pas une documentation opérationnelle permettant d'accéder à des infrastructures bancaires réelles.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 · Vanschoor Stephanie</span>
+    <span>Projet d'étude — Architecture ATM & cybersécurité</span>
+  </footer>
+</body>
+</html>
+'''
+
+css = r'''@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy: #10243a;
+  --navy-2: #193b55;
+  --teal: #18a6a0;
+  --teal-light: #dff4f1;
+  --ink: #1b2b3b;
+  --muted: #647487;
+  --paper: #ffffff;
+  --soft: #f3f7f8;
+  --line: #e2e9ec;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: "DM Sans", sans-serif; line-height: 1.65; }
+a { color: inherit; }
+.topbar { height: 76px; padding: 0 max(6vw, calc((100vw - 1180px)/2)); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.94); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; color: var(--navy); letter-spacing: -.02em; }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 34px; border-radius: 9px; color: white; background: var(--navy); font-size: 12px; letter-spacing: .08em; }
+nav { display: flex; gap: 30px; }
+nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+nav a:hover { color: var(--teal); }
+.hero { min-height: 610px; padding: 88px max(6vw, calc((100vw - 1180px)/2)); display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 50px; overflow: hidden; background: radial-gradient(circle at 85% 50%, #e6f5f3 0, #f7fbfb 34%, #fff 70%); }
+.hero-content { max-width: 700px; }
+.eyebrow { margin: 0 0 15px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .18em; }
+h1, h2, h3 { font-family: "Manrope", sans-serif; color: var(--navy); line-height: 1.18; }
+h1 { margin: 0; max-width: 760px; font-size: clamp(36px, 4.3vw, 58px); letter-spacing: -.045em; }
+.subtitle { max-width: 650px; margin: 24px 0; color: var(--muted); font-size: 17px; }
+.author { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--muted); font-size: 13px; }
+.author strong { color: var(--navy); font-size: 14px; }
+.author span:last-child { padding-left: 14px; border-left: 1px solid #cbd6dc; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 21px; border-radius: 7px; text-decoration: none; font-size: 14px; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+.button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #10243a18; }
+.button-primary { color: white; background: var(--navy); }
+.button-secondary { color: var(--navy); background: white; border: 1px solid var(--line); }
+.hint { color: #788797; font-size: 11px; margin-top: 12px; }
+code { padding: 2px 5px; background: #edf2f4; border-radius: 4px; }
+.hero-art { position: relative; display: grid; place-items: center; min-height: 390px; }
+.atm-card { z-index: 1; width: 230px; height: 340px; padding: 18px; border: 7px solid #d5e0e4; border-radius: 20px; background: linear-gradient(145deg, #193b55, #10243a); box-shadow: 0 25px 55px #18394a35; transform: rotate(4deg); }
+.atm-head { display: flex; gap: 5px; justify-content: flex-end; }
+.atm-head span { width: 5px; height: 5px; border-radius: 50%; background: #83c9c4; }
+.screen { margin: 25px auto 18px; width: 155px; height: 105px; padding: 20px 14px; border: 5px solid #78909c; border-radius: 5px; background: #dff4f1; }
+.screen-line { height: 5px; width: 100%; margin-bottom: 9px; border-radius: 4px; background: #8db9b7; }
+.screen-line.short { width: 60%; }
+.screen-button { width: 55px; height: 13px; margin-top: 12px; border-radius: 3px; background: var(--teal); }
+.keypad { width: 120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.keypad i { height: 13px; border-radius: 3px; background: #a9bac1; }
+.cash-slot { width: 125px; height: 12px; margin: 18px auto 0; border-radius: 4px; background: #071724; box-shadow: inset 0 2px 3px #0008; }
+.orbit { position: absolute; border: 1px solid #a8d9d4; border-radius: 50%; }
+.orbit-one { width: 390px; height: 390px; }
+.orbit-two { width: 310px; height: 310px; border-style: dashed; }
+.orbit-label { position: absolute; z-index: 2; padding: 7px 11px; border: 1px solid #cce8e4; border-radius: 5px; background: white; color: var(--navy-2); font-size: 9px; font-weight: 800; letter-spacing: .12em; box-shadow: 0 5px 18px #10243a0d; }
+.label-top { top: 38px; right: 3px; }
+.label-bottom { bottom: 28px; left: 0; }
+.section { padding: 92px max(6vw, calc((100vw - 1180px)/2)); }
+.section-heading { max-width: 680px; }
+h2 { margin: 0; font-size: clamp(30px, 3.2vw, 42px); letter-spacing: -.035em; }
+.intro { max-width: 850px; margin: 24px 0 40px; color: var(--muted); font-size: 16px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.stats article, .topic { padding: 25px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.stat-number { color: var(--teal); font-family: "Manrope", sans-serif; font-size: 28px; font-weight: 800; }
+.stats h3, .topic h3 { margin: 12px 0 8px; font-size: 18px; }
+.stats p, .topic p { margin: 0; color: var(--muted); font-size: 14px; }
+.section-soft { background: var(--soft); }
+.topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.topic { min-height: 190px; }
+.topic-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; color: #087f7a; background: var(--teal-light); font-size: 20px; font-weight: 700; }
+.report-section { padding-top: 80px; padding-bottom: 70px; }
+.report-panel { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; min-height: 300px; padding: 45px 55px; border-radius: 14px; background: var(--navy); overflow: hidden; }
+.report-panel h2 { color: white; }
+.report-panel p:not(.eyebrow) { max-width: 520px; color: #c1d0d9; margin: 17px 0 25px; }
+.report-panel .button-primary { color: var(--navy); background: #fff; }
+.pdf-visual { display: grid; place-items: center; min-height: 230px; }
+.pdf-page { position: relative; width: 145px; height: 190px; padding: 30px 18px; border-radius: 4px; background: #fff; box-shadow: 18px 18px 0 #ffffff20; transform: rotate(7deg); }
+.pdf-tag { position: absolute; top: 15px; right: 13px; padding: 3px 6px; border-radius: 3px; color: white; background: #df625b; font-size: 8px; font-weight: 800; }
+.pdf-rule { height: 5px; width: 70%; margin: 20px 0 17px; background: var(--teal); }
+.pdf-line { height: 4px; margin: 9px 0; background: #dce5e8; }
+.pdf-line.short { width: 65%; }
+.pdf-rule.lower { width: 45%; height: 3px; margin-top: 22px; background: #9cb1bc; }
+.disclaimer { margin: 17px 0 0; color: var(--muted); font-size: 12px; }
+footer { display: flex; justify-content: space-between; gap: 20px; padding: 25px max(6vw, calc((100vw - 1180px)/2)); border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+@media (max-width: 800px) {
+  .topbar { height: auto; min-height: 70px; padding: 16px 6vw; align-items: flex-start; gap: 15px; flex-direction: column; }
+  nav { gap: 18px; flex-wrap: wrap; }
+  .hero { grid-template-columns: 1fr; padding-top: 65px; gap: 10px; }
+  .hero-art { min-height: 360px; }
+  .stats, .topic-grid { grid-template-columns: 1fr 1fr; }
+  .report-panel { padding: 35px 28px; }
+}
+@media (max-width: 520px) {
+  .stats, .topic-grid, .report-panel { grid-template-columns: 1fr; }
+  .report-panel { padding: 30px 24px; }
+  .pdf-visual { min-height: 210px; }
+  footer { flex-direction: column; }
+  .author span:last-child { padding-left: 0; border-left: 0; }
+}
+'''
+
+readme = """# Site de présentation — Rapport ATM
+
+Site vitrine statique en HTML/CSS pour présenter le rapport de Vanschoor Stephanie sur l'architecture logicielle et la cybersécurité des distributeurs automatiques bancaires.
+
+## Fichiers
+
+- `index.html` : page d'accueil du site
+- `assets/style.css` : mise en forme responsive
+- `rapport-ATM.pdf` : **à ajouter** — le PDF du rapport
+
+## Publier avec GitHub Pages
+
+1. Crée un dépôt GitHub public, par exemple `rapport-architecture-ATM`.
+2. Téléverse `index.html`, le dossier `assets/` et ton PDF.
+3. Renomme ton PDF exactement `rapport-ATM.pdf` (ou adapte les liens dans `index.html`).
+4. Dans GitHub, ouvre **Settings → Pages**.
+5. Dans **Build and deployment**, choisis **Deploy from a branch**.
+6. Sélectionne la branche `main` et le dossier `/ (root)`, puis clique sur **Save**.
+7. Après quelques instants, GitHub Pages affichera l'adresse de ton site dans cette même section.
+
+## Personnalisation
+
+Le nom affiché est `Vanschoor Stephanie` et la date est `21 décembre 2026`. Tu peux modifier ces informations dans `index.html`.
+
+Le site est statique : aucune base de données ni installation n'est nécessaire.
+"""
+
+with open(os.path.join(base, "index.html"), "w", encoding="utf-8") as f:
+    f.write(index_html)
+with open(os.path.join(base, "assets", "style.css"), "w", encoding="utf-8") as f:
+    f.write(css)
+with open(os.path.join(base, "README.md"), "w", encoding="utf-8") as f:
+    f.write(readme)
+
+zip_path = "/mnt/data/site-portfolio-atm.zip"
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    for root, dirs, files in os.walk(base):
+        for name in files:
+            full = os.path.join(root, name)
+            z.write(full, os.path.relpath(full, base))
+
+print(zip_path)
