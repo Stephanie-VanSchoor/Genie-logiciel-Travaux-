@@ -32,26 +32,38 @@
     h2{font-size:clamp(36px,5vw,55px);letter-spacing:-.055em;line-height:1.05;margin-bottom:0}
     .section-note{font-size:13px;color:var(--muted);max-width:240px;line-height:1.6;margin-bottom:4px}
     .work-list{border-top:1px solid var(--line)}
-    .work-card{display:grid;grid-template-columns:70px minmax(0,1fr) 150px;gap:25px;padding:34px 0;border-bottom:1px solid var(--line);align-items:start}
+    .work-card{display:grid;grid-template-columns:70px minmax(0,1fr) 180px;gap:25px;padding:34px 0;border-bottom:1px solid var(--line);align-items:start}
     .work-number{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:#91a05d}
     .work-type{font-size:9px;font-weight:700;letter-spacing:.17em;color:#82934b;margin:2px 0 12px}
     .work-info h3{font-size:22px;line-height:1.3;letter-spacing:-.025em;max-width:720px;margin-bottom:12px}
     .work-info>p:not(.work-type){font-size:13px;line-height:1.7;color:var(--muted);max-width:680px;margin-bottom:17px}
     .tags{display:flex;flex-wrap:wrap;gap:7px}
     .tags span{font-size:10px;color:#526047;background:#e8ecdf;padding:7px 10px;border-radius:2px}
-    .work-action{padding-top:27px;text-align:right}
+    .work-action{padding-top:27px;text-align:right;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
     .text-link{font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px solid #aeb99b;padding-bottom:7px;white-space:nowrap}
     .text-link span{margin-left:8px}
+    .dl-link{font-size:11px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:2px;white-space:nowrap}
+    .dl-link:hover{border-color:#758e25;color:#758e25}
     .soon{font-size:11px;color:#849078}
     .hint{font-size:11px;color:#818a80;margin:20px 0 0;line-height:1.6}
     code{background:#e8ecdf;padding:2px 5px;border-radius:2px}
+    .add-section{padding:80px 7vw;background:#eef1e9}
+    .add-section .eyebrow{color:#758b35}
+    .add-section h2{margin-bottom:10px}
+    .add-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px;max-width:800px}
+    .add-form input[type="text"],.add-form textarea,.add-form input[type="file"]{font-family:inherit;font-size:13px;padding:12px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:2px}
+    .add-form textarea{grid-column:1/-1;min-height:80px;resize:vertical}
+    .add-form input[type="file"]{grid-column:1/-1}
+    .add-form button{grid-column:1/-1;background:var(--ink);color:#fff;border:none;padding:14px;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s}
+    .add-form button:hover{background:#344a3d}
+    .add-note{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.6;max-width:700px}
     .about{background:#17231f;color:#f5f6f1;padding:85px 7vw;display:grid;grid-template-columns:1fr 1fr;column-gap:8vw;align-items:start}
     .about .eyebrow{color:var(--green);grid-column:1/-1}
     .about h2{font-family:'Playfair Display',Georgia,serif;font-weight:600}
     .about>p:last-child{font-size:14px;line-height:1.8;color:#c1cbc2;max-width:440px;margin:6px 0 0}
     footer{padding:25px 7vw;display:flex;justify-content:space-between;gap:20px;font-size:11px;color:var(--muted)}
     .dot{color:#8eaa32;padding:0 5px}
-    @media(max-width:700px){.topbar{height:68px;padding:0 6vw}nav{gap:15px}nav a{font-size:11px}.hero{min-height:470px;padding:85px 6vw}.hero-mark{right:-4vw;top:75%;font-size:190px}.work-section{padding:75px 6vw}.section-heading{display:block}.section-note{margin-top:15px}.work-card{grid-template-columns:38px 1fr;gap:15px;padding:27px 0}.work-action{grid-column:2;text-align:left;padding-top:0}.work-info h3{font-size:19px}.about{padding:70px 6vw;grid-template-columns:1fr;row-gap:22px}.about .eyebrow{grid-column:auto}.about>p:last-child{margin:0}footer{padding:22px 6vw;flex-direction:column;gap:8px}}
+    @media(max-width:700px){.topbar{height:68px;padding:0 6vw}nav{gap:15px}nav a{font-size:11px}.hero{min-height:470px;padding:85px 6vw}.hero-mark{right:-4vw;top:75%;font-size:190px}.work-section{padding:75px 6vw}.section-heading{display:block}.section-note{margin-top:15px}.work-card{grid-template-columns:38px 1fr;gap:15px;padding:27px 0}.work-action{grid-column:2;text-align:left;padding-top:0;align-items:flex-start}.work-info h3{font-size:19px}.add-section{padding:70px 6vw}.add-form{grid-template-columns:1fr}.about{padding:70px 6vw;grid-template-columns:1fr;row-gap:22px}.about .eyebrow{grid-column:auto}.about>p:last-child{margin:0}footer{padding:22px 6vw;flex-direction:column;gap:8px}}
   </style>
 </head>
 <body>
@@ -59,7 +71,8 @@
     <a class="brand" href="#accueil">MES TRAVAUX<span>.</span></a>
     <nav aria-label="Navigation principale">
       <a href="#travaux">Les documents</a>
-      <a href="#apropos">À propos du site</a>
+      <a href="#ajouter">Ajouter un document</a>
+      <a href="#apropos">À propos</a>
     </nav>
   </header>
 
@@ -83,7 +96,7 @@
         <p class="section-note">Rapports et documents disponibles à la lecture.</p>
       </div>
 
-      <div class="work-list">
+      <div class="work-list" id="workList">
         <article class="work-card">
           <div class="work-number">01</div>
           <div class="work-info">
@@ -93,21 +106,27 @@
             <div class="tags"><span>ATM / DAB</span><span>Architecture</span><span>Cybersécurité</span></div>
           </div>
           <div class="work-action">
-            <a class="text-link" href="documents/rapport-ATM.pdf" target="_blank" rel="noopener">Lire le PDF <span>↗</span></a>
+            <a class="text-link" href="documents/kios_atm.pdf" target="_blank" rel="noopener">Lire le PDF <span>↗</span></a>
+            <a class="dl-link" href="documents/kios_atm.pdf" download>Télécharger</a>
           </div>
-        </article>
-
-        <article class="work-card add-card">
-          <div class="work-number">02</div>
-          <div class="work-info">
-            <p class="work-type">AUTRES DOCUMENTS</p>
-            <h3>D’autres travaux à venir</h3>
-            <p>Les prochains rapports et projets pourront être ajoutés ici pour être consultés au même endroit.</p>
-          </div>
-          <div class="work-action"><span class="soon">À venir</span></div>
         </article>
       </div>
-      <p class="hint">Pour publier un autre document, ajoute son fichier PDF dans le dossier <code>documents</code>, puis ajoute une nouvelle fiche dans cette page.</p>
+      <p class="hint">Pour publier un autre document de façon permanente, dépose son PDF dans <code>documents/</code> puis duplique une fiche dans cette page. Tu peux aussi utiliser le formulaire ci-dessous pour un ajout temporaire (stocké dans ton navigateur).</p>
+    </section>
+
+    <section class="add-section" id="ajouter">
+      <p class="eyebrow">AJOUTER UN DOCUMENT</p>
+      <h2>Enrichir la bibliothèque</h2>
+      <p class="section-note" style="max-width:600px">Remplis le formulaire pour ajouter un PDF à la liste. Le fichier sera stocké dans ton navigateur (localStorage) : il apparaîtra sur cette page, mais ne sera pas visible par les autres visiteurs tant que tu ne l'auras pas ajouté manuellement dans le dossier <code>documents/</code>.</p>
+      <form class="add-form" id="addForm">
+        <input type="text" id="docTitle" placeholder="Titre du document" required>
+        <input type="text" id="docType" placeholder="Type (ex: RAPPORT TECHNIQUE)" required>
+        <textarea id="docDesc" placeholder="Description courte" required></textarea>
+        <input type="text" id="docTags" placeholder="Tags séparés par des virgules (ex: ATM, Sécurité)">
+        <input type="file" id="docFile" accept="application/pdf" required>
+        <button type="submit">Ajouter le document</button>
+      </form>
+      <p class="add-note">⚠️ Les documents ajoutés via ce formulaire restent privés à ton navigateur. Pour les rendre publics, place le PDF dans <code>documents/</code> et ajoute une fiche dans le HTML (comme la fiche 01).</p>
     </section>
 
     <section class="about" id="apropos">
@@ -121,6 +140,97 @@
     <span>Vanschoor Stephanie</span>
     <span>Mes travaux <span class="dot">•</span> Portfolio</span>
   </footer>
+
+  <script>
+    // --- Ajout dynamique de documents (stockés dans localStorage) ---
+    const STORAGE_KEY = 'mes-travaux-docs';
+    const workList = document.getElementById('workList');
+    const addForm = document.getElementById('addForm');
+
+    function loadDocs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveDocs(docs) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(docs));
+      } catch (e) {
+        alert("Espace de stockage insuffisant. Le document n'a pas pu être enregistré.");
+      }
+    }
+
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderDynamicDocs() {
+      const docs = loadDocs();
+      // Supprime les anciennes fiches dynamiques
+      document.querySelectorAll('.work-card.dynamic').forEach(el => el.remove());
+      const startNumber = document.querySelectorAll('.work-card:not(.dynamic)').length;
+      docs.forEach((doc, i) => {
+        const num = String(startNumber + i + 1).padStart(2, '0');
+        const tags = (doc.tags || []).map(t => `<span>${t}</span>`).join('');
+        const article = document.createElement('article');
+        article.className = 'work-card dynamic';
+        article.innerHTML = `
+          <div class="work-number">${num}</div>
+          <div class="work-info">
+            <p class="work-type">${doc.type}</p>
+            <h3>${doc.title}</h3>
+            <p>${doc.desc}</p>
+            <div class="tags">${tags}</div>
+          </div>
+          <div class="work-action">
+            <a class="text-link" href="${doc.dataUrl}" target="_blank" rel="noopener">Lire le PDF <span>↗</span></a>
+            <a class="dl-link" href="${doc.dataUrl}" download="${doc.filename}">Télécharger</a>
+            <a class="dl-link" href="#" onclick="removeDoc(${i});return false;">Supprimer</a>
+          </div>
+        `;
+        workList.appendChild(article);
+      });
+    }
+
+    window.removeDoc = function(index) {
+      const docs = loadDocs();
+      docs.splice(index, 1);
+      saveDocs(docs);
+      renderDynamicDocs();
+    };
+
+    addForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('docFile').files[0];
+      if (!file || file.type !== 'application/pdf') {
+        alert('Merci de choisir un fichier PDF.');
+        return;
+      }
+      const dataUrl = await fileToDataURL(file);
+      const docs = loadDocs();
+      docs.push({
+        title: document.getElementById('docTitle').value.trim(),
+        type: document.getElementById('docType').value.trim().toUpperCase(),
+        desc: document.getElementById('docDesc').value.trim(),
+        tags: document.getElementById('docTags').value.split(',').map(t => t.trim()).filter(Boolean),
+        filename: file.name,
+        dataUrl
+      });
+      saveDocs(docs);
+      addForm.reset();
+      renderDynamicDocs();
+      document.getElementById('travaux').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    renderDynamicDocs();
+  </script>
 </body>
 </html>
-
